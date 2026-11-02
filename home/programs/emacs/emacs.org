@@ -2107,6 +2107,8 @@ I use tree-sitter for C, which unfortunately is not currently integrated into th
 #+begin_src emacs-lisp
 (use-package pcomplete
   :ensure nil
+  :bind ( :map shell-mode-map
+	  ("C-j" . comint-send-input))
   :custom (pcomplete-termination-string ""))
 #+end_src
 
