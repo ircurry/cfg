@@ -17,11 +17,9 @@ in
       name = lib.mkOption {
         type = lib.types.enum [
           "waybar"
-          "ags"
-          "ags-side"
         ];
         default = "waybar";
-        example = "ags-top";
+        example = "waybar";
         description = "Name of bar use by the Wayland Compositor";
       };
       exec-on = mkExec { };

@@ -127,4 +127,5 @@
 
   # ===Don't Change Please===
   home.stateVersion = "23.11"; # Please read the comment before changing.
+  home.pointerCursor.enable = true;
 }

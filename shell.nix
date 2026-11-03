@@ -12,6 +12,5 @@ pkgs.mkShell {
     ssh-to-age
     nixfmt
     nixd
-    ags
   ];
 }

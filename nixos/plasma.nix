@@ -4,16 +4,10 @@ let
 in
 {
   config = lib.mkIf (cfg.name == null) {
-    services.xserver = {
-      enable = true;
-
+    services = {
       # Enable the KDE Plasma Desktop Environment.
-      displayManager.sddm.enable = true;
-      desktopManager.plasma5.enable = true;
-
-      # Configure keymap in X11
-      layout = "us";
-      xkbVariant = "";
+      # displayManager.plasma-login-manager.enable = true;
+      desktopManager.plasma6.enable = true;
     };
   };
 }

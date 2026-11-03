@@ -33,8 +33,8 @@ in
       programs.rofi = {
         enable = true;
         package = pkgs.rofi;
-        font = "JetBrainsMono Nerd Font 12";
-        extraConfig = {
+        settings = {
+          font = "JetBrainsMono Nerd Font 12";
           modi = "run,drun,window";
           drun-display-format = "{name}";
           # sidebar-mode = true;

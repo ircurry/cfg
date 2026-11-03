@@ -1,7 +1,6 @@
 { ... }:
 {
   imports = [
-    ./ags
     ./awww.nix
     ./dunst.nix
     ./fuzzel.nix

@@ -13,9 +13,10 @@
     # nixpkgs-waybar.url = "github:nixos/nixpkgs/fc432219ea741efce59912cfb2a51ad9820c291d";
     # nixpkgs-yt-dlp.url = "github:nixos/nixpkgs/7302c51794fffd3dc1840a68b6c0b04668d77342";
     nixpkgs-freetube.url = "github:nixos/nixpkgs/1932e3cb3b79adef685033ef2321109536b8586c";
+    nixpkgs-hyprland.url = "github:nixos/nixpkgs/630f07d6e0b98bcff2829a0d565df94d5bd7fd36";
 
     nh = {
-      url = "github:viperML/nh";
+      url = "github:nix-community/nh";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -35,7 +36,7 @@
     };
 
     emacs-overlay = {
-      url = "github:nix-community/emacs-overlay/c5886a924cf07c21ade34757434d9d510d4edb3e";
+      url = "github:nix-community/emacs-overlay/1e02d4f3419e00e067cf5fa9b3e27f2049a751e8";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -2102,13 +2102,26 @@ I use tree-sitter for C, which unfortunately is not currently integrated into th
 :ID:       c6096b33-de53-4f61-b021-add1e4449984
 :END:
 
+*** =cur-config-shell.el= section on ~shell~
+:PROPERTIES:
+:ID:       14c620f0-79e7-479b-8bfc-b4b7ac1f5192
+:END:
+
+#+begin_src emacs-lisp
+(use-package shell
+  :ensure nil
+  :bind ( :map shell-mode-map
+	  ("C-j" . comint-send-input)))
+#+end_src
+
 *** =cur-config-shell.el= section on ~pcomplete~ and "dumb" shell completions
+:PROPERTIES:
+:ID:       71a1fdf1-eb21-4e7e-9f17-dcff0d3f5790
+:END:
 
 #+begin_src emacs-lisp
 (use-package pcomplete
   :ensure nil
-  :bind ( :map shell-mode-map
-	  ("C-j" . comint-send-input))
   :custom (pcomplete-termination-string ""))
 #+end_src
 

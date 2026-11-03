@@ -3,7 +3,11 @@
   config = {
     home.packages =
       let
-        compositor = config.nocturne.wayland.compositor.name;
+        compositor =
+          if config.nocturne.wayland.compositor.name != null then
+            config.nocturne.wayland.compositor.name
+          else
+            "undefuned";
         shell = config.nocturne.cli.shell.name;
         terminal = config.nocturne.wayland.terminal.name;
         editor = config.nocturne.wayland.editor.name;

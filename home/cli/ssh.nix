@@ -1,37 +1,18 @@
 {
   config,
-  lib,
-  pkgs,
+  # lib,
+  # pkgs,
   ...
 }:
 
 {
   config = {
     services.ssh-agent.enable = true;
-    programs.ssh = {
-      enable = true;
-      enableDefaultConfig = false;
-      matchBlocks = {
-        "*" = {
-          addKeysToAgent = "yes";
-          hashKnownHosts = true;
-        };
-        "github.com" = {
-          host = "github.com";
-          user = "git";
-          identityFile = "~/.ssh/id_github";
-        };
-        "gitlab.com" = {
-          host = "gitlab.com";
-          user = "git";
-          identityFile = "~/.ssh/id_gitlab";
-        };
-        "codeburg.org" = {
-          host = "codeburg.org";
-          user = "git";
-          identityFile = "~/.ssh/id_codeburg";
-        };
-      };
+    sops.secrets."ssh-config.txt" = {
+      path = "${config.home.homeDirectory}/.ssh/config";
+      format = "binary";
+      sopsFile = ../../secrets/ssh-config.txt;
     };
+
   };
 }

@@ -1,7 +1,10 @@
-(use-package pcomplete
+(use-package shell
   :ensure nil
   :bind ( :map shell-mode-map
-	  ("C-j" . comint-send-input))
+	  ("C-j" . comint-send-input)))
+
+(use-package pcomplete
+  :ensure nil
   :custom (pcomplete-termination-string ""))
 
 ;; ===Eat===
