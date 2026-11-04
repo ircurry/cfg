@@ -12,7 +12,7 @@
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-23.11";
     # nixpkgs-waybar.url = "github:nixos/nixpkgs/fc432219ea741efce59912cfb2a51ad9820c291d";
     # nixpkgs-yt-dlp.url = "github:nixos/nixpkgs/7302c51794fffd3dc1840a68b6c0b04668d77342";
-    nixpkgs-freetube.url = "github:nixos/nixpkgs/1932e3cb3b79adef685033ef2321109536b8586c";
+    nixpkgs-freetube.url = "github:nixos/nixpkgs/05e58b420e68117c2673c2db979624b7cdaed3b0";
     nixpkgs-hyprland.url = "github:nixos/nixpkgs/630f07d6e0b98bcff2829a0d565df94d5bd7fd36";
 
     nh = {
