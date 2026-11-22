@@ -10,7 +10,7 @@
       grep = "grep --color=auto";
 
       rm = "rm -i";
-      ls = "${pkgs.eza}/bin/eza -h --group-directories-first --icons";
+      ls = "${pkgs.eza}/bin/eza -h --group-directories-first --icons always";
       ll = "${pkgs.eza}/bin/eza -h --group-directories-first --icons -L 1 -T -l";
       la = "${pkgs.eza}/bin/eza -h --group-directories-first --icons -L 1 -T -l -a";
       lt = "${pkgs.eza}/bin/eza -h --group-directories-first --icons -L 4 -T -l";
