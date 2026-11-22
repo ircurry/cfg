@@ -127,7 +127,8 @@
 	  ("<backtab>" . corfu-previous)
 	  ("<escape>"  . corfu-quit) ; note: cannot bind "ESC" because it causes errors
 	  ("M-SPC"     . corfu-insert-separator)
-	  ("SPC"       . corfu-insert-separator))
+	  ("SPC"       . corfu-insert-separator)
+	  ("C-j"       . corfu-insert))
   :custom
   (corfu-auto nil)
   (corfu-preview-current 'insert)
