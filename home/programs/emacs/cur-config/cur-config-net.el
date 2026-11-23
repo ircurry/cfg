@@ -25,7 +25,7 @@
 	  ("l" . elfeed-search-show-entry)
 	  ("e" . eww))
   :config
-  (setopt elfeed-search-filter "@2-weeks-ago +unread")
+  (setopt elfeed-search-filter "@2-weeks-ago +unread =")
   (setopt elfeed-db-directory (concat (abbreviate-file-name (expand-file-name user-emacs-directory)) "elfeed-db")))
 
 (use-package consult
