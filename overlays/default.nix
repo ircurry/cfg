@@ -25,6 +25,25 @@
       (_: prev: {
         freetube = inputs.nixpkgs-freetube.legacyPackages.${pkgs.stdenv.hostPlatform.system}.freetube;
       })
+      (_: prev: {
+        yt-dlp = prev.yt-dlp.overrideAttrs (
+          _:
+          let
+            inherit (prev) fetchFromGitHub;
+            hash = "sha256-BpxnzY9GOs9sTv/ZWAwYiiJS7VfaMtp5HHOtXDAGgc0=";
+            # hash = lib.fakeHash;
+          in
+          rec {
+            version = "2026.11.23";
+            src = fetchFromGitHub {
+              owner = "yt-dlp";
+              repo = "yt-dlp";
+              tag = version;
+              inherit hash;
+            };
+          }
+        );
+      })
       # (_: prev: {
       #   freetube = prev.freetube.overrideAttrs (
       #     _:
