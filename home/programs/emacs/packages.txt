@@ -33,6 +33,7 @@ eat
 eshell-syntax-highlighting
 mistty
 org-bullets
+denote
 gemini-mode
 ox-gemini
 elpher

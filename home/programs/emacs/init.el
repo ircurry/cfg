@@ -48,6 +48,7 @@
 (require 'cur-config-ide)
 (require 'cur-config-shell)
 (require 'cur-config-org)
+(require 'cur-config-note)
 (require 'cur-config-net)
 (require 'cur-config-direnv) ; Direnv is the last to be loaded
 

@@ -190,6 +190,7 @@ First, I add the =cur-lisp= and =cur-config= to the ~load-path~. Then its just a
 (require 'cur-config-ide)
 (require 'cur-config-shell)
 (require 'cur-config-org)
+(require 'cur-config-note)
 (require 'cur-config-net)
 (require 'cur-config-direnv) ; Direnv is the last to be loaded
 
@@ -2348,6 +2349,34 @@ org-bullets
           ("C-," . nil)))
 
 (provide 'cur-config-org)
+#+end_src
+
+** Configurations for note taking and organization (=cur-config-note.el=)
+:PROPERTIES:
+:header-args:emacs-lisp: :tangle ./cur-config/cur-config-note.el
+:ID:       63e235ad-9d2b-460e-9641-4b10498c4fc1
+:END:
+
+#+begin_src emacs-lisp
+;;; cur-config-note.el --- Emacs Note Taking Configuration -*- lexical-binding: t -*-
+;;; Commentary:
+;;; Code:
+#+end_src
+
+*** =cur-config-note.el= section on ~denote~
+
+#+begin_src text :tangle ./packages.txt :padline no
+denote
+#+end_src
+
+#+begin_src emacs-lisp
+
+#+end_src
+
+*** =cur-config-note.el= call to ~provide~
+
+#+begin_src emacs-lisp
+(provide 'cur-config-note)
 #+end_src
 
 ** Configurations for working with the Internet (=cur-config-net.el=)
