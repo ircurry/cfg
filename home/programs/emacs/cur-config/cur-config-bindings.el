@@ -26,6 +26,10 @@
     (let ((map (make-sparse-keymap)))
       map)
     "Keymap for commands that use registers.")
+  (defvar cur/note-map
+    (let ((map (make-sparse-keymap)))
+      map)
+    "Keymap for commands that do note taking operations.")
   :init
   (defun cur/shell-filter-active-region ()
     (interactive)
@@ -167,7 +171,7 @@
    '("C" . capitalize-dwim)
    (cons "v" search-map)
    '("b" . "C-x b")
-   ;; '("n" . )
+   (cons "n" cur/note-map)
    ;; '("m" . ) ; M- map
    '("," . meow-beginning-of-thing)
    '("." . meow-end-of-thing)

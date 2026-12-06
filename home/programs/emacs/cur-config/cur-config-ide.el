@@ -8,6 +8,10 @@
   :demand t
   :hook (prog-mode . display-fill-column-indicator-mode))
 
+(use-package elec-pair
+  :after (prog-mode)
+  :hook (prog-mode . electric-pair-local-mode))
+
 (use-package eglot
   :ensure nil
   :bind ( :map eglot-mode-map
@@ -20,6 +24,7 @@
 	  ("C-c C-d" . eldoc-doc-buffer)))
 
 (use-package eldoc
+  :after (prog-mode)
   :hook (prog-mode . eldoc-mode))
 
 ;; ===Flycheck===
@@ -69,6 +74,7 @@
 
 ;; ===Paredit===
 (use-package paredit
+  :disabled t
   :hook ((emacs-lisp-mode lisp-interaction-mode scheme-mode) . paredit-mode))
 
 ;; ===Java Tree-Sitter Mode===

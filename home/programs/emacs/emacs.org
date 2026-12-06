@@ -550,6 +550,10 @@ meow
     (let ((map (make-sparse-keymap)))
       map)
     "Keymap for commands that use registers.")
+  (defvar cur/note-map
+    (let ((map (make-sparse-keymap)))
+      map)
+    "Keymap for commands that do note taking operations.")
   :init
   (defun cur/shell-filter-active-region ()
     (interactive)
@@ -691,7 +695,7 @@ meow
    '("C" . capitalize-dwim)
    (cons "v" search-map)
    '("b" . "C-x b")
-   ;; '("n" . )
+   (cons "n" cur/note-map)
    ;; '("m" . ) ; M- map
    '("," . meow-beginning-of-thing)
    '("." . meow-end-of-thing)
@@ -1805,6 +1809,19 @@ This is just a minor mode that shows a small bar at a certain column position. I
   :hook (prog-mode . display-fill-column-indicator-mode))
 #+end_src
 
+*** =cur-config-ide.el= section on ~electric-pair-local-mode~ in programming language modes
+:PROPERTIES:
+:ID:       4d229324-b82e-45e1-8886-3e9b1d702650
+:END:
+
+This is just a minor mode that shows a small bar at a certain column position. It's useful for a quick eyeball test if the line is too big but sometimes hurts readability.
+
+#+begin_src emacs-lisp
+(use-package elec-pair
+  :after (prog-mode)
+  :hook (prog-mode . electric-pair-local-mode))
+#+end_src
+
 *** TODO =cur-config-ide.el= section on ~eglot~ and lsp
 :PROPERTIES:
 :ID:       73015191-0919-4808-8b8b-377c9e3682f8
@@ -1830,6 +1847,7 @@ This is just a minor mode that shows a small bar at a certain column position. I
 
 #+begin_src emacs-lisp
 (use-package eldoc
+  :after (prog-mode)
   :hook (prog-mode . eldoc-mode))
 #+end_src
 
@@ -1949,6 +1967,7 @@ paredit
 #+begin_src emacs-lisp
 ;; ===Paredit===
 (use-package paredit
+  :disabled t
   :hook ((emacs-lisp-mode lisp-interaction-mode scheme-mode) . paredit-mode))
 #+end_src
 
@@ -2370,7 +2389,58 @@ denote
 #+end_src
 
 #+begin_src emacs-lisp
+(use-package denote
+  :after (dired)
+  :hook
+  (dired-mode . denote-dired-mode)
+  ;; TODO dont know how dired and denote will interact yet
+  ;; :bind 
+  ;; ( :map dired-mode-map
+  ;;   ("C-c C-d C-i" . denote-dired-link-marked-notes)
+  ;;   ("C-c C-d C-r" . denote-dired-rename-files)
+  ;;   ("C-c C-d C-k" . denote-dired-rename-marked-files-with-keywords)
+  ;;   ("C-c C-d C-R" . denote-dired-rename-marked-files-using-front-matter))
+  )
 
+(use-package denote
+  :after (text-mode)
+  :hook
+  (text-mode . denote-fontify-links-mode))
+
+(use-package denote
+  :bind
+  ( :map cur/note-map
+    ("n" . denote)
+    ("d" . denote-dired)
+    ("s" . denote-grep)
+    ("i" . denote-link)
+    ("l" . denote-link-open-at-point)
+    ;; ("L" . denote-add-links) ; adding links in bulk defeats the purpose of having meaningful links
+    ("b" . denote-backlinks) ; still a little on the fence about this one
+    ("Q" . denote-query-contents-link)
+    ("q" . denote-query-filenames-link)
+    ("r" . denote-rename-file)
+    ("R" . denote-rename-file-using-front-matter)
+    ("k" . denote-rename-file-keywords)
+    ("f" . denote-open-or-create))
+  :config
+  (setq denote-file-type 'text)
+  (setq denote-directory (expand-file-name "~/dox/notes/")) ; Fix this to be in my documents directory with xdg
+  (setq denote-save-buffers nil)
+  (setq denote-known-keywords 
+	'(;; Semantic Tags
+	  "wip"
+	  "volt"
+	  "meta"
+	  ;; Content Tags
+	  ))
+  (setq denote-infer-keywords t)
+  (setq denote-sort-keywords t)
+  (setq denote-prompts '(title keywords))
+  (setq denote-excluded-directories-regexp nil)
+  (setq denote-keywords-to-not-infer-regexp nil)
+  (setq denote-rename-confirmations '(rewrite-front-matter modify-file-name))
+  (denote-rename-buffer-mode 1))
 #+end_src
 
 *** =cur-config-note.el= call to ~provide~
